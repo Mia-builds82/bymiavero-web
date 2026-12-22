@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="cs" data-theme="dark" data-page="subtitles">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MIAVERO™ Titulky — White-label titulky v jakémkoli jazyce pro Patreon a tvůrce | bymiavero.com</title>
+  <meta name="description" content="MIAVERO™ Titulky — vlastní white-label rozšíření prohlížeče pro titulky (.srt / .vtt) na Patreonu, Herohero, Forendors i vlastních webech. V jakémkoli jazyce pro jakýkoli jazyk." />
+  <link rel="canonical" href="https://bymiavero.com/titulky.html" />
+  <meta name="theme-color" content="#0b1016" id="metaThemeColor" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://bymiavero.com/titulky.html" />
+  <meta property="og:site_name" content="MIAVERO™" />
+  <meta property="og:title" content="MIAVERO™ Titulky — Vlastní titulky v jakémkoli jazyce pro Patreon a tvůrce" />
+  <meta property="og:description" content="White-label rozšíření prohlížeče pro titulky (.srt / .vtt) na Patreonu a členských webech. Rozhraní i titulky v jakémkoli jazyce na světě." />
+  <meta property="og:image" content="https://bymiavero.com/assets/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="manifest" href="site.webmanifest" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css?v=2" />
+</head>
+<body>
+
+  <!-- Sticky Header (2-tab Navigation) -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="index.html" aria-label="MIAVERO™">
+        <svg class="brand-mark" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+          <path class="mv-frame" d="M48 12H16C13.8 12 12 13.8 12 16V64C12 66.2 13.8 68 16 68H64C66.2 68 68 66.2 68 64V32" stroke-width="2.6" stroke-linecap="round"/>
+          <circle class="mv-dot" cx="62" cy="18" r="4.3"/>
+          <path class="mv-m" d="M23 54V27L38 44L53 27V54" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path class="mv-v" d="M32 45L38 54L44 45" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-wordmark">
+          <span class="brand-title">MIAVERO™</span>
+          <span class="brand-sub" data-i18n="header.sub">Titulky pro tvůrce</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Hlavní navigace">
+        <a href="index.html" data-i18n="nav.home">O MIAVERO™</a>
+        <a href="titulky.html" class="active">
+          <span data-i18n="nav.subtitles">Titulky</span>
+          <span class="nav-tab-badge" data-i18n="nav.badgeLive">Produkt</span>
+        </a>
+        <a href="#demo" data-i18n="nav.demo">Živá ukázka</a>
+        <a href="#balicky" data-i18n="nav.packages">Balíčky</a>
+        <a href="#kontakt" data-i18n="nav.contact">Kontakt</a>
+      </nav>
+
+      <div class="header-controls">
+        <div class="lang-switch" role="group" aria-label="Jazyk / Language">
+          <button type="button" class="lang-btn active" data-lang="cs">CZ</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+
+        <button type="button" class="icon-toggle" id="themeToggle" aria-label="Přepnout světlý / tmavý režim" title="Petrol & Gold / Ivory & Gold">
+          <svg id="iconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg id="iconMoon" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+
+        <a href="#kontakt" class="btn btn-primary btn-sm header-cta" data-i18n="nav.cta">Poptat verzi</a>
+
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="index.html" data-i18n="nav.home">O MIAVERO™</a>
+    <a href="titulky.html" data-i18n="nav.subtitles">Titulky</a>
+    <a href="#demo" data-i18n="nav.demo">Živá ukázka</a>
+    <a href="#balicky" data-i18n="nav.packages">Balíčky</a>
+    <a href="#kontakt" data-i18n="nav.contact">Kontakt</a>
+  </div>
+
+  <main id="top">
+
+    <!-- ===================================================================
+         Hero Section — MIAVERO™ Subtitles
+         =================================================================== -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow-pill">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span data-i18n="hero.eyebrow">MIAVERO™ Subtitles · Jakýkoli jazyk na světě</span>
+          </span>
+
+          <h1 class="hero-title" data-i18n-html="hero.title">
+            Titulky pro vaše videa na Patreonu — <span class="accent-serif">v jakémkoli jazyce</span>
+          </h1>
+
+          <p class="hero-lead" data-i18n="hero.lead">
+            Vlastní prohlížečové rozšíření pro Chrome, Edge i Brave, díky kterému si vaši fanoušci na Patreonu, Herohero nebo vašem webu pustí titulky (.srt / .vtt) jedním přetažením. Celý program i návod umíme připravit v jakémkoli jazyce pro jakýkoli jazyk — bez omezení jen na angličtinu či češtinu.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#demo" class="btn btn-primary">
+              <span data-i18n="hero.ctaPrimary">Vyzkoušet živou ukázku</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+            <a href="#kontakt" class="btn btn-secondary" data-i18n="hero.ctaSecondary">Poptat vlastní verzi</a>
+          </div>
+
+          <div class="hero-meta">
+            <div class="hero-meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              <span data-i18n="hero.meta2">Jakýkoli jazyk rozhraní i titulků</span>
+            </div>
+            <div class="hero-meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span data-i18n="hero.meta1">100 % lokální &amp; soukromé</span>
+            </div>
+            <div class="hero-meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <span data-i18n="hero.meta3">Chrome · Edge · Brave</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-showcase" aria-label="Náhled MIAVERO™ Subtitles">
+          <div class="showcase-top">
+            <div class="showcase-brand">
+              <svg width="34" height="34" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                <path d="M48 12H16C13.8 12 12 13.8 12 16V64C12 66.2 13.8 68 16 68H64C66.2 68 68 66.2 68 64V32" stroke="#e7c98f" stroke-width="2.6" stroke-linecap="round"/>
+                <circle cx="62" cy="18" r="4.3" fill="#36bcc9"/>
+                <path d="M23 54V27L38 44L53 27V54" stroke="#f3e3be" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M32 45L38 54L44 45" stroke="#e7c98f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <div>
+                <div class="showcase-brand-title" data-i18n="hero.cardTitle">MIAVERO™ Titulky</div>
+                <div class="showcase-brand-sub" data-i18n="hero.cardSub">White-label edice pro tvůrce</div>
+              </div>
+            </div>
+            <span class="badge-v3">UTF-8 · Global</span>
+          </div>
+
+          <div class="showcase-screen">
+            <div class="showcase-video-head">
+              <span class="showcase-live">
+                <span class="live-dot"></span>
+                <span data-i18n="hero.cardEpisode">Patreon · Epizoda 01</span>
+              </span>
+              <span class="hd-pill">SRT / VTT</span>
+            </div>
+
+            <div class="showcase-caption" data-i18n="hero.cardCaption">
+              „Každý skvělý příběh si zaslouží, aby mu rozuměli diváci v každém jazyce.“
+            </div>
+
+            <div class="showcase-capsule-row">
+              <span class="mini-capsule">
+                <span class="mvsub-dot on"></span>
+                <span data-i18n="hero.cardCapsule">CC · ZAP · 0.0 s</span>
+              </span>
+              <span style="font-size: 11.5px; color: #93a7b7;" data-i18n="hero.cardDrag">Přetahovatelný panel + zkratky</span>
+            </div>
+          </div>
+
+          <div class="mini-stats">
+            <div class="mini-stat">
+              <strong data-i18n="hero.stat1Title">Jakýkoli jazyk</strong>
+              <span data-i18n="hero.stat1Desc">Rozhraní, návod i titulky v libovolném jazyce</span>
+            </div>
+            <div class="mini-stat">
+              <strong data-i18n="hero.stat2Title">Celá série</strong>
+              <span data-i18n="hero.stat2Desc">Hromadné nahrání .srt / .vtt stop najednou</span>
+            </div>
+            <div class="mini-stat">
+              <strong data-i18n="hero.stat3Title">Vlastní značka</strong>
+              <span data-i18n="hero.stat3Desc">Název, barvy i průvodce instalací na míru</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         Interactive Live Demo Section
+         =================================================================== -->
+    <section class="section section-alt" id="demo">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker" data-i18n="demo.kicker">Interaktivní náhled</span>
+          <h2 class="section-title" data-i18n="demo.title">Vyzkoušejte si MIAVERO™ Titulky přímo tady</h2>
+          <p class="section-desc" data-i18n="demo.desc">
+            Přepište název na svůj Patreon profil, přetáhněte panel po videu, přepněte libovolnou jazykovou stopu nebo upravte vzhled titulků. Přesně takto bude rozšíření vypadat u vašich fanoušků.
+          </p>
+        </div>
+
+        <div class="demo-shell">
+          <div class="demo-toolbar">
+            <div class="demo-toolbar-top">
+              <div class="demo-tabs" role="tablist">
+                <button type="button" class="demo-tab active" data-view="player" data-i18n="demo.tabPlayer">1. Panel na videu</button>
+                <button type="button" class="demo-tab" data-view="popup" data-i18n="demo.tabPopup">2. Popup v prohlížeči</button>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                <button type="button" id="toggleCollapseDemo" class="demo-ctrl-btn" data-i18n="demo.btnCollapse">Sbalit / rozbalit panel</button>
+                <button type="button" id="resetPosDemo" class="demo-ctrl-btn" data-i18n="demo.btnReset">Vrátit panel do rohu</button>
+              </div>
+            </div>
+
+            <div class="demo-toolbar-inputs">
+              <span data-i18n="demo.rebrandLabel">Vyzkoušejte vlastní název tvůrce:</span>
+              <input id="clientNameInput" class="demo-input" type="text" value="Filmové studio Sever" aria-label="Jméno tvůrce" />
+              <input id="productNameInput" class="demo-input" type="text" value="MIAVERO Titulky" aria-label="Název rozšíření" />
+            </div>
+          </div>
+
+          <!-- View 1: Interactive Video Player Stage -->
+          <div id="view-player">
+            <div class="mv-stage" id="demoStage">
+              <div class="mv-video-topbar">
+                <div class="mv-video-title">
+                  <span class="live-dot"></span>
+                  <span id="stageHeaderTitle">Filmové studio Sever — 1. epizoda · Patreon</span>
+                </div>
+                <span class="hd-pill">1080p HD</span>
+              </div>
+
+              <div class="mv-video-center">
+                <button type="button" class="mv-play-btn" id="demoPlayBtn" aria-label="Přehrát ukázku titulků">▶</button>
+                <div class="mv-stage-hint" data-i18n="demo.stageHint">
+                  Klikněte na ▶ pro živé titulky · Chyťte hlavičku panelu (⋮⋮) a přetáhněte ho kamkoli
+                </div>
+              </div>
+
+              <div class="mv-subtitle-zone" id="subZone">
+                <div class="mv-sub-line" id="subLine" style="font-size: 24px;">„Každý skvělý příběh si zaslouží, aby mu
+rozuměli diváci v každém jazyce.“</div>
+              </div>
+
+              <!-- Draggable Overlay Dock -->
+              <div class="mvsub-dock" id="demoDock">
+                <div class="mvsub-capsule" id="demoCapsule" title="Přetáhněte myší kamkoli · Dvojklik vrátí polohu">
+                  <span class="mvsub-grip" aria-hidden="true">⋮⋮</span>
+                  <button type="button" class="mvsub-capsule-toggle" id="capsuleToggle">
+                    <svg width="22" height="22" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                      <path d="M48 12H16C13.8 12 12 13.8 12 16V64C12 66.2 13.8 68 16 68H64C66.2 68 68 66.2 68 64V32" stroke="#e7c98f" stroke-width="2.6" stroke-linecap="round"/>
+                      <circle cx="62" cy="18" r="4.3" fill="#36bcc9"/>
+                      <path d="M23 54V27L38 44L53 27V54" stroke="#f3e3be" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M32 45L38 54L44 45" stroke="#e7c98f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span class="mvsub-dot on" id="capsuleDot"></span>
+                    <span id="capsuleTxt">CC · ZAP</span>
+                  </button>
+                  <button type="button" class="mvsub-capsule-expand" id="capsuleExpand" title="Otevřít panel">+</button>
+                </div>
+
+                <div class="mvsub-full">
+                  <div class="mvsub-head" id="demoHead" title="Přetáhněte myší kamkoli · Dvojklik vrátí polohu">
+                    <div class="mvsub-head-left">
+                      <span class="mvsub-grip" aria-hidden="true">⋮⋮</span>
+                      <svg width="26" height="26" viewBox="0 0 80 80" fill="none" style="flex-shrink:0;" aria-hidden="true">
+                        <path d="M48 12H16C13.8 12 12 13.8 12 16V64C12 66.2 13.8 68 16 68H64C66.2 68 68 66.2 68 64V32" stroke="#e7c98f" stroke-width="2.6" stroke-linecap="round"/>
+                        <circle cx="62" cy="18" r="4.3" fill="#36bcc9"/>
+                        <path d="M23 54V27L38 44L53 27V54" stroke="#f3e3be" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M32 45L38 54L44 45" stroke="#e7c98f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                      <div style="min-width:0;">
+                        <div class="mvsub-title" data-bind="productName">MIAVERO Titulky</div>
+                        <div class="mvsub-subtitle" data-bind="clientName">Filmové studio Sever</div>
+                      </div>
+                    </div>
+                    <button type="button" class="mvsub-min-btn" id="dockMinBtn" title="Sbalit">–</button>
+                  </div>
+
+                  <div class="mvsub-tabs">
+                    <button type="button" class="mvsub-tab active" data-docktab="subs" data-i18n="dock.tabSubs">Titulky</button>
+                    <button type="button" class="mvsub-tab" data-docktab="style" data-i18n="dock.tabStyle">Vzhled &amp; čas</button>
+                  </div>
+
+                  <div class="mvsub-body">
+                    <div id="pane-subs" class="mvsub-pane">
+                      <button type="button" class="mvsub-primary-btn" id="mainToggleBtn">● Titulky ZAPNUTY</button>
+
+                      <div style="display:grid; gap:5px;">
+                        <span class="mvsub-label" data-i18n="dock.trackLabel">Vybraná stopa titulků</span>
+                        <div class="mvsub-row">
+                          <select class="mvsub-select" id="trackSelect" aria-label="Stopa titulků">
+                            <option value="cs">[CS] 01. Epizoda - Čeština.srt</option>
+                            <option value="en">[EN] 01. Episode - English.srt</option>
+                            <option value="fr">[FR] 01. Épisode - Français.srt</option>
+                            <option value="de">[DE] 01. Folge - Deutsch.srt</option>
+                            <option value="es">[ES] 01. Episodio - Español.srt</option>
+                            <option value="ja">[JA] 01. エピソード - 日本語.srt</option>
+                          </select>
+                        </div>
+                      </div>
+
+                      <button type="button" class="mvsub-upload-btn" id="demoUploadBtn" data-i18n="dock.uploadBtn">+ Přidat stopu nebo celou sérii</button>
+
+                      <div class="mvsub-pool">
+                        <span id="demoPoolCount" data-i18n="dock.pool">Knihovna série: 12 souborů</span>
+                        <span style="color:#e7c98f; font-weight:600;">SRT · VTT</span>
+                      </div>
+
+                      <div class="mvsub-status" id="dockStatus">Aktivní: [CS] 01. Epizoda - Čeština.srt</div>
+                    </div>
+
+                    <div id="pane-style" class="mvsub-pane hidden">
+                      <div style="display:grid; gap:4px;">
+                        <span class="mvsub-label" data-i18n="dock.offsetLabel">Posun časování</span>
+                        <div class="mvsub-row">
+                          <button type="button" class="mvsub-btn" data-off="-0.5">−0.5</button>
+                          <button type="button" class="mvsub-btn" data-off="-0.1">−0.1</button>
+                          <span id="valOff" class="mvsub-val" title="Vynulovat">0.0 s</span>
+                          <button type="button" class="mvsub-btn" data-off="0.1">+0.1</button>
+                          <button type="button" class="mvsub-btn" data-off="0.5">+0.5</button>
+                        </div>
+                      </div>
+
+                      <div style="display:grid; gap:4px;">
+                        <span class="mvsub-label" data-i18n="dock.sizeLabel">Velikost písma</span>
+                        <div class="mvsub-row">
+                          <button type="button" class="mvsub-btn" data-size="-2">A−</button>
+                          <span id="valSize" class="mvsub-val">24 px</span>
+                          <button type="button" class="mvsub-btn" data-size="2">A+</button>
+                        </div>
+                      </div>
+
+                      <div style="display:grid; gap:4px;">
+                        <span class="mvsub-label" data-i18n="dock.posLabel">Výška na obraze</span>
+                        <div class="mvsub-row">
+                          <button type="button" class="mvsub-btn" data-pos="-16">↓</button>
+                          <span id="valPos" class="mvsub-val">9%</span>
+                          <button type="button" class="mvsub-btn" data-pos="16">↑</button>
+                        </div>
+                      </div>
+
+                      <div style="display:grid; gap:4px;">
+                        <span class="mvsub-label" data-i18n="dock.bgLabel">Styl pozadí</span>
+                        <div class="mvsub-row">
+                          <button type="button" class="mvsub-btn active" data-bg="cinema" data-i18n="dock.bgCinema">Kino</button>
+                          <button type="button" class="mvsub-btn" data-bg="frosted" data-i18n="dock.bgFrosted">Sklo</button>
+                          <button type="button" class="mvsub-btn" data-bg="outline" data-i18n="dock.bgOutline">Obrys</button>
+                        </div>
+                      </div>
+
+                      <div style="display:grid; gap:4px;">
+                        <span class="mvsub-label" data-i18n="dock.colorLabel">Barva textu</span>
+                        <div class="mvsub-row">
+                          <button type="button" class="mvsub-btn active" data-color="#ffffff" data-i18n="dock.colorWhite">Bílá</button>
+                          <button type="button" class="mvsub-btn" data-color="#f5e1b8" data-i18n="dock.colorGold">Zlatá</button>
+                          <button type="button" class="mvsub-btn" data-color="#ffd966" data-i18n="dock.colorAmber">Jantar</button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="mvsub-hint" data-i18n="dock.hint">Přetáhněte .srt / .vtt na video · C zap/vyp · [ ] časování</div>
+                    <div class="mvsub-credit" id="dockCredit">v1.0.0 · © 2026 Filmové studio Sever</div>
+
+                    <div class="dock-strip">
+                      <svg width="24" height="24" viewBox="0 0 80 80" fill="none" style="flex-shrink:0;" aria-hidden="true">
+                        <path d="M48 12H16C13.8 12 12 13.8 12 16V64C12 66.2 13.8 68 16 68H64C66.2 68 68 66.2 68 64V32" stroke="#e7c98f" stroke-width="2.6" stroke-linecap="round"/>
+                        <circle cx="62" cy="18" r="4.3" fill="#36bcc9"/>
+                        <path d="M23 54V27L38 44L53 27V54" stroke="#f3e3be" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M32 45L38 54L44 45" stroke="#e7c98f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                      <span class="dock-strip-div"></span>
+                      <div class="dock-strip-copy">
+                        <span class="dock-strip-name">MIAVERO™</span>
+                        <span class="dock-strip-tag" data-i18n="brand.sloganUpper">VYTVOŘENO S LÁSKOU A SLABOSTÍ PRO DETAILY</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mv-video-scrub">
+                <span id="demoCurTime">14:22</span>
+                <div class="mv-scrub-track" id="demoScrubTrack">
+                  <div class="mv-scrub-fill" id="demoScrubFill"></div>
+                </div>
+                <span>38:05</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- View 2: Browser Popup Preview -->
+          <div id="view-popup" class="hidden">
+            <div class="popup-grid">
+              <div class="popup-panel">
+                <div class="popup-panel-title" data-i18n="popup.cardHeading">Popup okno v horní liště prohlížeče</div>
+                <div class="mv-popup-card">
+                  <div style="background:radial-gradient(ellipse at 18% 0%, rgba(54,188,201,0.22), #111a24 72%); border-bottom:1px solid rgba(231,201,143,0.2); padding:13px 16px; display:flex; align-items:center; gap:11px;">
+                    <svg width="32" height="32" viewBox="0 0 80 80" fill="none" style="flex-shrink:0;" aria-hidden="true">
+                      <path d="M48 12H16C13.8 12 12 13.8 12 16V64C12 66.2 13.8 68 16 68H64C66.2 68 68 66.2 68 64V32" stroke="#e7c98f" stroke-width="2.6" stroke-linecap="round"/>
+                      <circle cx="62" cy="18" r="4.3" fill="#36bcc9"/>
+                      <path d="M23 54V27L38 44L53 27V54" stroke="#f3e3be" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M32 45L38 54L44 45" stroke="#e7c98f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <div style="min-width:0;">
+                      <div class="mvsub-title" data-bind="productName">MIAVERO Titulky</div>
+                      <div class="mvsub-subtitle" id="popupMeta">Filmové studio Sever · v1.0.0</div>
+                    </div>
+                  </div>
+                  <div style="padding:14px 16px 0; display:grid; gap:10px;">
+                    <div class="mvsub-status" id="popupTrackStatus">Aktivní stopa: [CS] 01. Epizoda - Čeština.srt</div>
+                    <button type="button" class="mvsub-primary-btn" id="popupToggleBtn">● Titulky ZAPNUTY</button>
+                    <button type="button" class="mv-popup-sec-btn" id="popupBackBtn" data-i18n="popup.btnOpenOverlay">Otevřít panel na videu</button>
+                    <button type="button" class="mv-popup-sec-btn" id="popupHomeBtn">Otevřít Filmové studio Sever</button>
+                    <div class="mvsub-hint" style="line-height:1.45;" data-i18n-html="popup.shortcuts">
+                      Zkratky na videu: <b style="color:#eed7a4;">C</b> zapne/vypne titulky, <b style="color:#eed7a4;">[</b> / <b style="color:#eed7a4;">]</b> posouvá časování.
+                    </div>
+                    <div class="mvsub-credit" id="popupCredit">© 2026 Filmové studio Sever.</div>
+                    <div class="dock-strip" style="margin:2px -16px 0;">
+                      <svg width="24" height="24" viewBox="0 0 80 80" fill="none" style="flex-shrink:0;" aria-hidden="true">
+                        <path d="M48 12H16C13.8 12 12 13.8 12 16V64C12 66.2 13.8 68 16 68H64C66.2 68 68 66.2 68 64V32" stroke="#e7c98f" stroke-width="2.6" stroke-linecap="round"/>
+                        <circle cx="62" cy="18" r="4.3" fill="#36bcc9"/>
+                        <path d="M23 54V27L38 44L53 27V54" stroke="#f3e3be" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M32 45L38 54L44 45" stroke="#e7c98f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                      <span class="dock-strip-div"></span>
+                      <div class="dock-strip-copy">
+                        <span class="dock-strip-name">MIAVERO™</span>
+                        <span class="dock-strip-tag" data-i18n="brand.sloganUpper">VYTVOŘENO S LÁSKOU A SLABOSTÍ PRO DETAILY</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="popup-panel" style="justify-items:start;">
+                <div class="popup-panel-title" data-i18n="popup.notesHeading">Co vaši fanoušci ocení hned první minutu</div>
+                <ul class="popup-notes-list">
+                  <li>
+                    <span class="eyebrow-dot" style="margin-top:7px;"></span>
+                    <div>
+                      <strong data-i18n="popup.note1Title">Přímý odkaz na váš profil</strong>
+                      <span data-i18n="popup.note1Desc">Jedním klikem z lišty prohlížeče otevřou váš Patreon, Herohero nebo vlastní členský web.</span>
+                    </div>
+                  </li>
+                  <li>
+                    <span class="eyebrow-dot" style="margin-top:7px;"></span>
+                    <div>
+                      <strong data-i18n="popup.note2Title">Sbalitelná kapsle neruší obraz</strong>
+                      <span data-i18n="popup.note2Desc">Panel se jediným klikem zmenší do jemné pilulky „CC · ZAP“, kterou lze přesunout do libovolného rohu.</span>
+                    </div>
+                  </li>
+                  <li>
+                    <span class="eyebrow-dot" style="margin-top:7px;"></span>
+                    <div>
+                      <strong data-i18n="popup.note3Title">Vizuální průvodce instalací v jakémkoli jazyce</strong>
+                      <span data-i18n="popup.note3Desc">Součástí každé verze je přehledný HTML průvodce krok za krokem v jazyce vašeho publika.</span>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         Features Grid
+         =================================================================== -->
+    <section class="section" id="funkce">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker" data-i18n="features.kicker">Klíčové vlastnosti</span>
+          <h2 class="section-title" data-i18n="features.title">Navrženo pro tvůrce i jejich diváky z celého světa</h2>
+          <p class="section-desc" data-i18n="features.desc">
+            Žádné univerzální polotovary. Každé rozšíření sestavujeme na míru vaší komunitě s důrazem na čistý vzhled, jednoduchost a naprosté soukromí.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <h3 data-i18n="features.f6Title">V jakémkoli jazyce pro jakýkoli jazyk</h3>
+            <p data-i18n="features.f6Desc">Program není omezen na angličtinu ani češtinu — celé rozhraní, ovládací panel, návod i samotné UTF-8 titulky připravíme v jakémkoli jazyce (FR, DE, ES, IT, PL, UK, JA, KO a další).</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            </div>
+            <h3 data-i18n="features.f1Title">White-label pod vaší značkou</h3>
+            <p data-i18n="features.f1Desc">Vlastní název rozšíření, jméno tvůrce, odkaz na váš profil, volitelná akcentní barva i správné uvedení autorských práv k vašim videím.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+            </div>
+            <h3 data-i18n="features.f2Title">Přesná synchronizace &amp; kino styl</h3>
+            <p data-i18n="features.f2Desc">Divák si jedním klikem upraví velikost písma, výšku na obraze, styl pozadí (Kino, Sklo, Obrys), barvu textu i jemný posun časování po 0,1 s.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </div>
+            <h3 data-i18n="features.f3Title">Drag &amp; Drop i knihovna celé série</h3>
+            <p data-i18n="features.f3Desc">Soubor .srt nebo .vtt stačí přetáhnout přímo na video, nebo nahrát celou sérii najednou — rozšíření pamatuje stopy i preferovaný vzhled.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <h3 data-i18n="features.f4Title">Cílení výhradně na vaše stránky</h3>
+            <p data-i18n="features.f4Desc">Rozšíření se aktivuje jen na vašem Patreon profilu, Herohero, Forendors nebo vlastním webu. Nežádá žádná zbytečná oprávnění na cizích stránkách.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <h3 data-i18n="features.f5Title">100 % lokální, bez sledování</h3>
+            <p data-i18n="features.f5Desc">Žádná analytika, žádné externí servery ani sdílení dat diváků. Vše běží lokálně v prohlížeči podle moderního standardu Chrome Manifest V3.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         Packages Section
+         =================================================================== -->
+    <section class="section section-alt" id="balicky">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker" data-i18n="packages.kicker">Varianty dodání</span>
+          <h2 class="section-title" data-i18n="packages.title">Dva balíčky podle toho, jak chcete rozšíření sdílet</h2>
+          <p class="section-desc" data-i18n="packages.desc">
+            Ať už potřebujete rychlý balíček pro své patrony ještě tento týden, nebo oficiální vydání v Chrome Web Store na jedno kliknutí.
+          </p>
+        </div>
+
+        <div class="packages-grid">
+          <article class="package-card">
+            <span class="package-badge" data-i18n="packages.stdBadge">Rychlé předání</span>
+            <h3 data-i18n="packages.stdTitle">Standard · ZIP balíček</h3>
+            <p class="package-sub" data-i18n="packages.stdSub">Ideální pro uzavřenou komunitu na Patreonu nebo členský web s přímým stažením v příspěvku.</p>
+            <div class="package-price" data-i18n="packages.priceQuote">Individuální nacenění na poptávku</div>
+
+            <ul class="package-list">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="packages.stdItem1">White-label rozšíření s vaším názvem a odkazem na profil</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="packages.stdItem2">Nastavení pro váš Patreon nebo vlastní doménu</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="packages.stdItem3">Rozhraní i vizuální průvodce instalací v libovolném zvoleném jazyce</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="packages.stdItem4">Hotový ZIP archiv připravený k okamžitému sdílení patronům</span>
+              </li>
+            </ul>
+
+            <a href="#kontakt" class="btn btn-secondary select-pkg-btn" data-pkg="Standard (ZIP)" data-i18n="packages.stdCta">Poptat balíček Standard</a>
+          </article>
+
+          <article class="package-card featured">
+            <span class="package-badge pro" data-i18n="packages.proBadge">Doporučeno pro větší komunity</span>
+            <h3 data-i18n="packages.proTitle">Pro · Chrome Web Store edice</h3>
+            <p class="package-sub" data-i18n="packages.proSub">Nejvyšší pohodlí pro fanoušky — instalace na 1 kliknutí bez zapínání režimu pro vývojáře.</p>
+            <div class="package-price" data-i18n="packages.priceQuote">Individuální nacenění na poptávku</div>
+
+            <ul class="package-list">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="packages.proItem1">Vše z balíčku Standard + možnost více jazykových verzí současně</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="packages.proItem2">Balíček připravený přesně dle požadavků Chrome Web Store (Manifest V3)</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="packages.proItem3">Přísně omezená oprávnění jen na vaše domény pro hladké schválení</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="packages.proItem4">Možnost kombinace Patreon + vlastní web / Herohero / Forendors</span>
+              </li>
+            </ul>
+
+            <a href="#kontakt" class="btn btn-primary select-pkg-btn" data-pkg="Pro (Chrome Web Store)" data-i18n="packages.proCta">Poptat balíček Pro</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         How It Works
+         =================================================================== -->
+    <section class="section" id="jak-to-funguje">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker" data-i18n="steps.kicker">Jak probíhá spolupráce</span>
+          <h2 class="section-title" data-i18n="steps.title">Od poptávky k hotovým titulkům ve 3 krocích</h2>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">01</span>
+            <h3 data-i18n="steps.s1Title">Pošlete svůj profil a požadované jazyky</h3>
+            <p data-i18n="steps.s1Desc">Napíšete nám odkaz na váš Patreon či web, jakýkoli jazyk rozhraní (nebo více jazyků) a zda chcete výchozí styl MIAVERO™ či vlastní barvu.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">02</span>
+            <h3 data-i18n="steps.s2Title">Sestavení a otestování na míru</h3>
+            <p data-i18n="steps.s2Desc">Připravíme čistý, samostatný balíček rozšíření, otestujeme cílení vašich stránek a vyladíme vizuální průvodce pro fanoušky.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">03</span>
+            <h3 data-i18n="steps.s3Title">Předání hotového řešení</h3>
+            <p data-i18n="steps.s3Desc">Obdržíte hotový ZIP archiv nebo balíček připravený pro Chrome Web Store — a vaši fanoušci mohou sledovat videa s titulky okamžitě.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         Contact & Inquiry Section
+         =================================================================== -->
+    <section class="section section-alt" id="kontakt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker" data-i18n="contact.kicker">Nezávazná poptávka</span>
+          <h2 class="section-title" data-i18n="contact.title">Chcete vlastní verzi titulků pro svůj Patreon?</h2>
+          <p class="section-desc" data-i18n="contact.desc">
+            Napište nám přímo na e-mail nebo vyplňte krátký formulář níže — ozveme se s konkrétním návrhem a ukázkou pro váš profil v jakémkoli jazyce.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info-card">
+            <h3 data-i18n="contact.directTitle">Přímý kontakt</h3>
+            <p data-i18n="contact.directDesc">
+              Stačí poslat odkaz na váš Patreon profil nebo web a napsat, v jakém jazyce si rozšíření přejete. Odpovídáme česky i anglicky.
+            </p>
+
+            <div class="direct-box">
+              <div class="direct-row">
+                <div>
+                  <span class="direct-label">E-mail</span>
+                  <a class="direct-val" href="mailto:miavero@bymiavero.com">miavero@bymiavero.com</a>
+                </div>
+                <button type="button" class="copy-btn" id="copyEmailBtn" data-i18n="contact.copyEmail">Zkopírovat</button>
+              </div>
+
+              <div class="direct-row" style="padding-top:10px; border-top:1px solid var(--border-subtle);">
+                <div>
+                  <span class="direct-label" data-i18n="contact.webLabel">Oficiální web</span>
+                  <a class="direct-val" href="https://bymiavero.com/">https://bymiavero.com/</a>
+                </div>
+              </div>
+            </div>
+
+            <div style="font-size:13.5px; color:var(--muted);" data-i18n="contact.note">
+              Potřebujete rozšíření nejen pro Patreon, ale i pro Herohero, Forendors nebo vlastní členskou sekci — a v jakémkoli jazyce? Žádný problém.
+            </div>
+          </div>
+
+          <div class="contact-form-card">
+            <form id="inquiryForm" novalidate>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="fName" data-i18n="form.name">Vaše jméno / značka</label>
+                  <input id="fName" name="name" type="text" required placeholder="Např. Filmové studio Sever" data-i18n-placeholder="form.namePh" />
+                </div>
+
+                <div class="field">
+                  <label for="fEmail" data-i18n="form.email">Váš e-mail</label>
+                  <input id="fEmail" name="email" type="email" required placeholder="vas@email.cz" data-i18n-placeholder="form.emailPh" />
+                </div>
+
+                <div class="field">
+                  <label for="fPlatform" data-i18n="form.platform">Platforma / odkaz</label>
+                  <input id="fPlatform" name="platform" type="text" placeholder="patreon.com/vasprofil" data-i18n-placeholder="form.platformPh" />
+                </div>
+
+                <div class="field">
+                  <label for="fPackage" data-i18n="form.package">Preferovaný balíček</label>
+                  <select id="fPackage" name="package">
+                    <option value="Pro (Chrome Web Store)" data-i18n="form.pkgPro">Pro (Chrome Web Store edice)</option>
+                    <option value="Standard (ZIP)" data-i18n="form.pkgStd">Standard (ZIP balíček)</option>
+                    <option value="Jiné / konzultace" data-i18n="form.pkgCustom">Zatím nevím / poradit</option>
+                  </select>
+                </div>
+
+                <div class="field field-full">
+                  <label for="fLang" data-i18n="form.langEdition">Požadovaný jazyk programu / titulků (libovolný)</label>
+                  <input id="fLang" name="langEdition" type="text" placeholder="Např. čeština, angličtina, francouzština, španělština, japonština..." data-i18n-placeholder="form.langPh" />
+                </div>
+
+                <div class="field field-full">
+                  <label for="fMessage" data-i18n="form.message">Krátká poznámka</label>
+                  <textarea id="fMessage" name="message" placeholder="Napište, co pro své fanoušky potřebujete..." data-i18n-placeholder="form.messagePh"></textarea>
+                </div>
+
+                <div class="field field-full form-actions">
+                  <button type="submit" class="btn btn-primary" data-i18n="form.submit">Otevřít e-mail s poptávkou</button>
+                  <button type="button" class="btn btn-ghost" id="copyFormBtn" data-i18n="form.copyBtn">Zkopírovat text poptávky</button>
+                </div>
+              </div>
+            </form>
+
+            <div class="form-feedback hidden" id="formFeedback" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer + Official MIAVERO™ Signature Strip -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="mv-signature-strip" aria-label="MIAVERO™">
+        <svg class="brand-mark mv-sig-icon" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+          <path class="mv-frame" d="M48 12H16C13.8 12 12 13.8 12 16V64C12 66.2 13.8 68 16 68H64C66.2 68 68 66.2 68 64V32" stroke-width="2.6" stroke-linecap="round"/>
+          <circle class="mv-dot" cx="62" cy="18" r="4.3"/>
+          <path class="mv-m" d="M23 54V27L38 44L53 27V54" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path class="mv-v" d="M32 45L38 54L44 45" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="mv-sig-div" aria-hidden="true"></span>
+        <div class="mv-sig-copy">
+          <span class="mv-sig-name">MIAVERO™</span>
+          <span class="mv-sig-tag" data-i18n="brand.sloganUpper">VYTVOŘENO S LÁSKOU A SLABOSTÍ PRO DETAILY</span>
+        </div>
+      </div>
+
+      <div class="footer-legal">
+        <div>
+          © 2026 <strong>MIAVERO™</strong> · <a href="https://bymiavero.com/">bymiavero.com</a> · <a href="mailto:miavero@bymiavero.com">miavero@bymiavero.com</a>
+        </div>
+        <div class="footer-tm" data-i18n="footer.tm">
+          MIAVERO™ je označení v řízení o zápis ochranné známky u ÚPV ČR. Patreon je ochrannou známkou příslušného vlastníka; MIAVERO™ je nezávislý vývojář softwaru.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js?v=2"></script>
+</body>
+</html>

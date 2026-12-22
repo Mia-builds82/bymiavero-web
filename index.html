@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="cs" data-theme="dark" data-page="home">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MIAVERO™ — Vytvořeno s láskou a slabostí pro detaily | bymiavero.com</title>
+  <meta name="description" content="MIAVERO™ — nezávislá česká softwarová dílna. Aplikace, prohlížečová rozšíření, jazykové a překladové nástroje vytvořené s láskou a slabostí pro detaily." />
+  <link rel="canonical" href="https://bymiavero.com/" />
+  <meta name="theme-color" content="#0b1016" id="metaThemeColor" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://bymiavero.com/" />
+  <meta property="og:site_name" content="MIAVERO™" />
+  <meta property="og:title" content="MIAVERO™ — Vytvořeno s láskou a slabostí pro detaily" />
+  <meta property="og:description" content="Nezávislá česká dílna pro chytré aplikace, prohlížečová rozšíření a nástroje na míru — včetně MIAVERO™ Titulků pro jakýkoli jazyk." />
+  <meta property="og:image" content="https://bymiavero.com/assets/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="manifest" href="site.webmanifest" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css?v=2" />
+</head>
+<body>
+
+  <!-- Sticky Header (2-tab Navigation) -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="index.html" aria-label="MIAVERO™">
+        <svg class="brand-mark" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+          <path class="mv-frame" d="M48 12H16C13.8 12 12 13.8 12 16V64C12 66.2 13.8 68 16 68H64C66.2 68 68 66.2 68 64V32" stroke-width="2.6" stroke-linecap="round"/>
+          <circle class="mv-dot" cx="62" cy="18" r="4.3"/>
+          <path class="mv-m" d="M23 54V27L38 44L53 27V54" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path class="mv-v" d="M32 45L38 54L44 45" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-wordmark">
+          <span class="brand-title">MIAVERO™</span>
+          <span class="brand-sub" data-i18n="header.homeSub">Softwarová dílna</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Hlavní navigace">
+        <a href="index.html" class="active" data-i18n="nav.home">O MIAVERO™</a>
+        <a href="titulky.html">
+          <span data-i18n="nav.subtitles">Titulky</span>
+          <span class="nav-tab-badge" data-i18n="nav.badgeLive">Produkt</span>
+        </a>
+        <a href="#vyvoj" data-i18n="nav.workshop">Z dílny</a>
+        <a href="#kontakt" data-i18n="nav.contact">Kontakt</a>
+      </nav>
+
+      <div class="header-controls">
+        <div class="lang-switch" role="group" aria-label="Jazyk / Language">
+          <button type="button" class="lang-btn active" data-lang="cs">CZ</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+
+        <button type="button" class="icon-toggle" id="themeToggle" aria-label="Přepnout světlý / tmavý režim" title="Petrol & Gold / Ivory & Gold">
+          <svg id="iconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg id="iconMoon" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+
+        <a href="titulky.html" class="btn btn-primary btn-sm header-cta" data-i18n="nav.ctaSubtitles">MIAVERO™ Titulky</a>
+
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="index.html" data-i18n="nav.home">O MIAVERO™</a>
+    <a href="titulky.html" data-i18n="nav.subtitles">Titulky</a>
+    <a href="#vyvoj" data-i18n="nav.workshop">Z dílny</a>
+    <a href="#kontakt" data-i18n="nav.contact">Kontakt</a>
+  </div>
+
+  <main id="top">
+
+    <!-- ===================================================================
+         Hero — MIAVERO™ Brand Introduction
+         =================================================================== -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow-pill">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span data-i18n="home.eyebrow">MIAVERO™ · Nezávislá softwarová dílna</span>
+          </span>
+
+          <h1 class="hero-title" data-i18n-html="home.title">
+            Software tvořený ze zvědavosti — <span class="accent-serif">s láskou a slabostí pro detaily</span>
+          </h1>
+
+          <p class="hero-lead" data-i18n="home.lead">
+            MIAVERO™ (Mia + vero = pravdivý, čistý, ryzí) je moje osobní dílna, kde vznikají užitečné aplikace, prohlížečová rozšíření a jazykové nástroje. Bez zbytečného balastu, se stoprocentním respektem k soukromí a radostí z každého malého detailu.
+          </p>
+
+          <div class="hero-actions">
+            <a href="titulky.html" class="btn btn-primary">
+              <span data-i18n="home.ctaPrimary">Prozkoumat MIAVERO™ Titulky</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+            <a href="#kdo-za-tim-stoji" class="btn btn-secondary" data-i18n="home.ctaSecondary">Kdo za tím stojí</a>
+          </div>
+
+          <div class="hero-meta">
+            <div class="hero-meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span data-i18n="home.meta1">Důraz na soukromí</span>
+            </div>
+            <div class="hero-meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              <span data-i18n="home.meta2">Pro jakýkoli jazyk</span>
+            </div>
+            <div class="hero-meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <span data-i18n="home.meta3">Postupně rostoucí ekosystém</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual Card: MIAVERO™ Workshop Board -->
+        <div class="atelier-card" aria-label="Přehled dílny MIAVERO™">
+          <div class="atelier-head">
+            <svg width="40" height="40" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+              <path d="M48 12H16C13.8 12 12 13.8 12 16V64C12 66.2 13.8 68 16 68H64C66.2 68 68 66.2 68 64V32" stroke="#e7c98f" stroke-width="2.6" stroke-linecap="round"/>
+              <circle cx="62" cy="18" r="4.3" fill="#36bcc9"/>
+              <path d="M23 54V27L38 44L53 27V54" stroke="#f3e3be" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M32 45L38 54L44 45" stroke="#e7c98f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div>
+              <div class="showcase-brand-title">MIAVERO™</div>
+              <div class="showcase-brand-sub" data-i18n="home.atelierSub">Co vzniká v naší dílně</div>
+            </div>
+          </div>
+
+          <p class="atelier-quote" data-i18n="home.atelierQuote">
+            „Vytvořeno s láskou a slabostí pro detaily.“
+          </p>
+
+          <div class="atelier-list">
+            <a href="titulky.html" class="atelier-item">
+              <div>
+                <div class="atelier-item-title" data-i18n="home.item1Title">MIAVERO™ Titulky</div>
+                <div class="atelier-item-sub" data-i18n="home.item1Sub">White-label titulky na Patreon &amp; web v jakémkoli jazyce</div>
+              </div>
+              <span class="status-pill live" data-i18n="home.statusLive">Dostupné →</span>
+            </a>
+
+            <div class="atelier-item">
+              <div>
+                <div class="atelier-item-title" data-i18n="home.item2Title">Živé překlady</div>
+                <div class="atelier-item-sub" data-i18n="home.item2Sub">Překlad zpráv i hovorů s důrazem na přirozený význam</div>
+              </div>
+              <span class="status-pill soon" data-i18n="home.statusSoon">Připravujeme</span>
+            </div>
+
+            <div class="atelier-item">
+              <div>
+                <div class="atelier-item-title" data-i18n="home.item3Title">Jazykové &amp; studijní aplikace</div>
+                <div class="atelier-item-sub" data-i18n="home.item3Sub">Učení, výslovnost a studijní pomůcky i bez internetu</div>
+              </div>
+              <span class="status-pill soon" data-i18n="home.statusSoon">Připravujeme</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         What MIAVERO™ Does (3 Pillars)
+         =================================================================== -->
+    <section class="section section-alt" id="cemu-se-venuji">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker" data-i18n="pillars.kicker">Čemu se MIAVERO™ věnuje</span>
+          <h2 class="section-title" data-i18n="pillars.title">Tři oblasti, které nás baví posouvat dál</h2>
+          <p class="section-desc" data-i18n="pillars.desc">
+            Spojujeme moderní technologie a AI s obyčejnou lidskou srozumitelností — tak, aby aplikace pomáhaly každému bez složitého nastavování.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <h3 data-i18n="pillars.p1Title">Aplikace &amp; rozšíření prohlížeče</h3>
+            <p data-i18n="pillars.p1Desc">Lehké a spolehlivé desktopové, mobilní i prohlížečové nástroje, které řeší reálné každodenní potřeby bez zbytečných reklam a sledování.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            </div>
+            <h3 data-i18n="pillars.p2Title">Jazyky, překlady &amp; vzdělávání</h3>
+            <p data-i18n="pillars.p2Desc">Od vícejazyčných titulků přes chytré překladače až po studijní a jazykové aplikace — boříme jazykové bariéry v jakémkoli jazyce.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            </div>
+            <h3 data-i18n="pillars.p3Title">Řešení na míru &amp; white-label</h3>
+            <p data-i18n="pillars.p3Desc">Umíme nástroj obléknout do vaší vlastní značky, domény i libovolného jazyka — s čistým designem a jednoduchým průvodcem pro uživatele.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         Who Is Behind MIAVERO™
+         =================================================================== -->
+    <section class="section" id="kdo-za-tim-stoji">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker" data-i18n="founder.kicker">Kdo za MIAVERO™ stojí</span>
+          <h2 class="section-title" data-i18n="founder.title">Žádná korporace. Jen nadšený blázen, co rád zkouší nové věci.</h2>
+        </div>
+
+        <div class="founder-grid">
+          <div class="founder-story-card">
+            <p class="founder-quote-lead" data-i18n="founder.quote">
+              „Jsem jen pouhý blázen, který se pořád učí, zkouší nové věci a tvoří software hlavně proto, že ho to upřímně baví.“
+            </p>
+            <p data-i18n="founder.p1">
+              Za značkou MIAVERO™ nestojí velké oddělení ani neosobní korporát — stojím za ní já, Mia. Vývoj aplikací, rozšíření a chytrých pomocníků je můj velký koníček a místo, kde si můžu hrát s nápady a zjišťovat, co všechno dnešní technologie dokážou.
+            </p>
+            <p data-i18n="founder.p2">
+              Většina věcí tady vznikla jednoduše proto, že jsem sama (nebo někdo v mém okolí) narazila na drobnost, která nefungovala podle představ — a řekla si: „A co kdybych si to zkusila udělat po svém, čistě a pořádně?“ Proto na každém produktu najdete podpis „Vytvořeno s láskou a slabostí pro detaily“.
+            </p>
+          </div>
+
+          <div class="founder-values">
+            <div class="value-tile">
+              <strong data-i18n="founder.v1Title">Zvědavost &amp; neustálé učení</strong>
+              <span data-i18n="founder.v1Desc">Každý projekt je pro mě nová výzva, na které se učím nové postupy a posouvám vlastní hranice.</span>
+            </div>
+            <div class="value-tile">
+              <strong data-i18n="founder.v2Title">Čistota &amp; respekt k soukromí</strong>
+              <span data-i18n="founder.v2Desc">Tvořím nástroje tak, jak je chci sama používat — lokálně, rychle, bez zbytečného sbírání dat.</span>
+            </div>
+            <div class="value-tile">
+              <strong data-i18n="founder.v3Title">Osobní přístup bez přetvářky</strong>
+              <span data-i18n="founder.v3Desc">Když napíšete na miavero@bymiavero.com, píšete přímo mně — ne automatickému robotovi.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         Workshop Showcase: Featured Teaser for Subtitles + Coming Soon
+         =================================================================== -->
+    <section class="section section-alt" id="vyvoj">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker" data-i18n="workshop.kicker">Aktuálně z dílny MIAVERO™</span>
+          <h2 class="section-title" data-i18n="workshop.title">První hotový produkt — a co chystáme dál</h2>
+          <p class="section-desc" data-i18n="workshop.desc">
+            Začínáme s prohlížečovým rozšířením pro tvůrce na Patreonu a postupně budeme na tento web přidávat další nástroje z našeho vývoje.
+          </p>
+        </div>
+
+        <!-- Featured Product Teaser Card -> links to titulky.html -->
+        <article class="spotlight-card">
+          <div class="spotlight-copy">
+            <span class="status-pill live" data-i18n="workshop.featBadge">Hotový produkt · K dispozici</span>
+            <h3 data-i18n="workshop.featTitle">MIAVERO™ Titulky pro Patreon a tvůrce</h3>
+            <p data-i18n="workshop.featDesc">
+              Vlastní white-label rozšíření pro Chrome, Edge i Brave, se kterým si vaši fanoušci pustí titulky (.srt / .vtt) jedním přetažením na video. Celý program i titulky můžeme připravit v jakémkoli jazyce pro jakýkoli jazyk — vůbec nejsme omezeni jen na angličtinu či češtinu.
+            </p>
+
+            <div class="lang-chips" aria-label="Podporované jazyky">
+              <span class="lang-chip">CS</span>
+              <span class="lang-chip">EN</span>
+              <span class="lang-chip">FR</span>
+              <span class="lang-chip">DE</span>
+              <span class="lang-chip">ES</span>
+              <span class="lang-chip">JA</span>
+              <span class="lang-chip">KO</span>
+              <span class="lang-chip gold" data-i18n="workshop.anyLangChip">+ jakýkoli jazyk na světě</span>
+            </div>
+
+            <div class="hero-actions" style="margin-top:6px;">
+              <a href="titulky.html" class="btn btn-primary">
+                <span data-i18n="workshop.featCta">Otevřít záložku Titulky &amp; živou ukázku</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-showcase" style="padding:22px;">
+            <div class="showcase-top">
+              <div class="showcase-brand">
+                <svg width="30" height="30" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                  <path d="M48 12H16C13.8 12 12 13.8 12 16V64C12 66.2 13.8 68 16 68H64C66.2 68 68 66.2 68 64V32" stroke="#e7c98f" stroke-width="2.6" stroke-linecap="round"/>
+                  <circle cx="62" cy="18" r="4.3" fill="#36bcc9"/>
+                  <path d="M23 54V27L38 44L53 27V54" stroke="#f3e3be" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M32 45L38 54L44 45" stroke="#e7c98f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <div>
+                  <div class="showcase-brand-title" data-i18n="hero.cardTitle">MIAVERO™ Titulky</div>
+                  <div class="showcase-brand-sub" data-i18n="workshop.previewSub">Ukázka panelu na videu</div>
+                </div>
+              </div>
+              <span class="badge-v3">SRT / VTT</span>
+            </div>
+
+            <div class="showcase-screen">
+              <div class="showcase-video-head">
+                <span class="showcase-live">
+                  <span class="live-dot"></span>
+                  <span data-i18n="hero.cardEpisode">Patreon · Epizoda 01</span>
+                </span>
+                <span class="hd-pill">1080p HD</span>
+              </div>
+
+              <div class="showcase-caption" data-i18n="hero.cardCaption">
+                „Každý skvělý příběh si zaslouží, aby mu rozuměli diváci v každém jazyce.“
+              </div>
+
+              <div class="showcase-capsule-row">
+                <span class="mini-capsule">
+                  <span class="mvsub-dot on"></span>
+                  <span data-i18n="hero.cardCapsule">CC · ZAP · 0.0 s</span>
+                </span>
+                <a href="titulky.html#demo" style="font-size:12px; font-weight:700; color:#36bcc9;" data-i18n="workshop.tryLink">Vyzkoušet živě →</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Coming Soon Grid -->
+        <div class="upcoming-grid">
+          <article class="upcoming-card">
+            <span class="status-pill soon" data-i18n="home.statusSoon">Připravujeme</span>
+            <h4 data-i18n="workshop.u1Title">Živé překlady</h4>
+            <p data-i18n="workshop.u1Desc">Nástroje pro rychlý překlad zpráv i živých hovorů v reálném čase s kontrolou přirozeného tónu a zpětným překladem.</p>
+          </article>
+
+          <article class="upcoming-card">
+            <span class="status-pill soon" data-i18n="home.statusSoon">Připravujeme</span>
+            <h4 data-i18n="workshop.u2Title">Jazykové učení</h4>
+            <p data-i18n="workshop.u2Desc">Mobilní a studijní aplikace pro procvičování mluvení, výslovnosti a slovíček — přehledně a klidně i 100 % offline.</p>
+          </article>
+
+          <article class="upcoming-card">
+            <span class="status-pill soon" data-i18n="home.statusSoon">Připravujeme</span>
+            <h4 data-i18n="workshop.u3Title">Soukromé &amp; chytré nástroje</h4>
+            <p data-i18n="workshop.u3Desc">Další experimenty z dílny MIAVERO™ — šifrované aplikace a osobní pomocníci navržení bez cloudového šmírování.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         Contact Section
+         =================================================================== -->
+    <section class="section" id="kontakt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker" data-i18n="homeContact.kicker">Napište mi</span>
+          <h2 class="section-title" data-i18n="homeContact.title">Máte nápad, otázku nebo zájem o spolupráci?</h2>
+          <p class="section-desc" data-i18n="homeContact.desc">
+            Ať už vás zaujaly MIAVERO™ Titulky, nebo máte vlastní nápad na nástroj na míru, ozvěte se — odpovídám osobně.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info-card">
+            <h3 data-i18n="contact.directTitle">Přímý kontakt</h3>
+            <p data-i18n="homeContact.directDesc">
+              Napište česky nebo anglicky přímo na e-mail. Ráda se ozvu zpět a probereme, co by vám mohlo pomoct.
+            </p>
+
+            <div class="direct-box">
+              <div class="direct-row">
+                <div>
+                  <span class="direct-label">E-mail</span>
+                  <a class="direct-val" href="mailto:miavero@bymiavero.com">miavero@bymiavero.com</a>
+                </div>
+                <button type="button" class="copy-btn" id="copyEmailBtn" data-i18n="contact.copyEmail">Zkopírovat</button>
+              </div>
+
+              <div class="direct-row" style="padding-top:10px; border-top:1px solid var(--border-subtle);">
+                <div>
+                  <span class="direct-label" data-i18n="contact.webLabel">Oficiální web</span>
+                  <a class="direct-val" href="https://bymiavero.com/">https://bymiavero.com/</a>
+                </div>
+              </div>
+            </div>
+
+            <div style="font-size:13.5px; color:var(--muted);" data-i18n="homeContact.subHint">
+              Hledáte podrobnosti, živou ukázku a poptávku přímo k titulkům? Přepněte se do záložky MIAVERO™ Titulky.
+            </div>
+            <div>
+              <a href="titulky.html" class="btn btn-secondary btn-sm" data-i18n="homeContact.subBtn">Přejít na záložku Titulky →</a>
+            </div>
+          </div>
+
+          <div class="contact-form-card">
+            <form id="homeContactForm" novalidate>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="hName" data-i18n="form.name">Vaše jméno / značka</label>
+                  <input id="hName" type="text" required placeholder="Např. Jana / Studio Sever" data-i18n-placeholder="form.namePh" />
+                </div>
+
+                <div class="field">
+                  <label for="hEmail" data-i18n="form.email">Váš e-mail</label>
+                  <input id="hEmail" type="email" required placeholder="vas@email.cz" data-i18n-placeholder="form.emailPh" />
+                </div>
+
+                <div class="field field-full">
+                  <label for="hTopic" data-i18n="homeForm.topic">Téma zprávy</label>
+                  <select id="hTopic">
+                    <option value="MIAVERO™ Titulky" data-i18n="homeForm.t1">MIAVERO™ Titulky pro tvůrce</option>
+                    <option value="Nápad / vývoj na míru" data-i18n="homeForm.t2">Nápad / vývoj aplikace na míru</option>
+                    <option value="Dotaz k připravovaným projektům" data-i18n="homeForm.t3">Dotaz k připravovaným projektům</option>
+                    <option value="Obecný kontakt" data-i18n="homeForm.t4">Jen pozdravit / obecný dotaz</option>
+                  </select>
+                </div>
+
+                <div class="field field-full">
+                  <label for="hMessage" data-i18n="form.message">Krátká poznámka</label>
+                  <textarea id="hMessage" placeholder="Napište, s čím vám můžu pomoct..." data-i18n-placeholder="homeForm.msgPh"></textarea>
+                </div>
+
+                <div class="field field-full form-actions">
+                  <button type="submit" class="btn btn-primary" data-i18n="homeForm.submit">Otevřít e-mail se zprávou</button>
+                  <button type="button" class="btn btn-ghost" id="copyHomeFormBtn" data-i18n="homeForm.copyBtn">Zkopírovat text zprávy</button>
+                </div>
+              </div>
+            </form>
+            <div class="form-feedback hidden" id="homeFormFeedback" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer + Official MIAVERO™ Signature Strip -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="mv-signature-strip" aria-label="MIAVERO™">
+        <svg class="brand-mark mv-sig-icon" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+          <path class="mv-frame" d="M48 12H16C13.8 12 12 13.8 12 16V64C12 66.2 13.8 68 16 68H64C66.2 68 68 66.2 68 64V32" stroke-width="2.6" stroke-linecap="round"/>
+          <circle class="mv-dot" cx="62" cy="18" r="4.3"/>
+          <path class="mv-m" d="M23 54V27L38 44L53 27V54" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path class="mv-v" d="M32 45L38 54L44 45" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="mv-sig-div" aria-hidden="true"></span>
+        <div class="mv-sig-copy">
+          <span class="mv-sig-name">MIAVERO™</span>
+          <span class="mv-sig-tag" data-i18n="brand.sloganUpper">VYTVOŘENO S LÁSKOU A SLABOSTÍ PRO DETAILY</span>
+        </div>
+      </div>
+
+      <div class="footer-legal">
+        <div>
+          © 2026 <strong>MIAVERO™</strong> · <a href="https://bymiavero.com/">bymiavero.com</a> · <a href="mailto:miavero@bymiavero.com">miavero@bymiavero.com</a>
+        </div>
+        <div class="footer-tm" data-i18n="footer.tm">
+          MIAVERO™ je označení v řízení o zápis ochranné známky u ÚPV ČR. Patreon je ochrannou známkou příslušného vlastníka; MIAVERO™ je nezávislý vývojář softwaru.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js?v=2"></script>
+</body>
+</html>
