@@ -100,7 +100,7 @@
       "homeForm.t3": "Dotaz k připravovaným projektům",
       "homeForm.t4": "Jen pozdravit / obecný dotaz",
       "homeForm.msgPh": "Napište, s čím vám můžu pomoct...",
-      "homeForm.submit": "Otevřít e-mail se zprávou",
+      "homeForm.submit": "Odeslat zprávu",
       "homeForm.copyBtn": "Zkopírovat text zprávy",
       "homeForm.mailSubject": "Zpráva z webu MIAVERO™ — ",
 
@@ -244,10 +244,13 @@
       "form.langPh": "Např. čeština, angličtina, francouzština, španělština, japonština...",
       "form.message": "Krátká poznámka",
       "form.messagePh": "Napište, co pro své fanoušky potřebujete...",
-      "form.submit": "Otevřít e-mail s poptávkou",
+      "form.submit": "Odeslat poptávku",
       "form.copyBtn": "Zkopírovat text poptávky",
+      "form.sending": "Odesílám…",
       "form.missing": "Vyplňte prosím alespoň své jméno (nebo značku) a kontaktní e-mail.",
-      "form.opened": "Připravil jsem předvyplněný e-mail pro <strong>miavero@bymiavero.com</strong>. Pokud se vám e-mailový klient neotevřel automaticky, klikněte na tlačítko pro zkopírování textu a vložte ho do své pošty.",
+      "form.invalidEmail": "Zkontrolujte prosím formát e-mailové adresy (např. jmeno@domena.cz).",
+      "form.sentOk": "<strong>Děkujeme! Zpráva byla odeslána</strong> přímo na <strong>miavero@bymiavero.com</strong>. Ozvu se vám co nejdříve.",
+      "form.sendErr": "Odeslání se teď nepodařilo. Můžete zprávu poslat jedním klikem přes <a href=\"mailto:miavero@bymiavero.com\" style=\"text-decoration:underline;font-weight:700;\">miavero@bymiavero.com</a> nebo použít tlačítko <em>Zkopírovat text</em>.",
       "form.copiedOk": "Text byl zkopírován do schránky — stačí ho vložit do e-mailu na <strong>miavero@bymiavero.com</strong>.",
       "form.mailSubject": "Poptávka MIAVERO™ Titulky — ",
 
@@ -347,7 +350,7 @@
       "homeForm.t3": "Question about upcoming projects",
       "homeForm.t4": "Just saying hi / general question",
       "homeForm.msgPh": "Tell me what you have in mind...",
-      "homeForm.submit": "Open email with message",
+      "homeForm.submit": "Send message",
       "homeForm.copyBtn": "Copy message text",
       "homeForm.mailSubject": "Message from MIAVERO™ website — ",
 
@@ -491,10 +494,13 @@
       "form.langPh": "e.g. English, French, Spanish, German, Japanese, Czech...",
       "form.message": "Short note",
       "form.messagePh": "Tell us a little about your channel and audience...",
-      "form.submit": "Open inquiry email",
+      "form.submit": "Send inquiry",
       "form.copyBtn": "Copy inquiry text",
+      "form.sending": "Sending…",
       "form.missing": "Please enter at least your name (or brand) and contact email.",
-      "form.opened": "Prepared a pre-filled email for <strong>miavero@bymiavero.com</strong>. If your mail app didn't open automatically, click the copy button and paste it into your email.",
+      "form.invalidEmail": "Please double-check your email address format (e.g. name@domain.com).",
+      "form.sentOk": "<strong>Thank you! Your message was sent</strong> directly to <strong>miavero@bymiavero.com</strong>. I'll get back to you soon.",
+      "form.sendErr": "Sending didn't go through right now. You can email <a href=\"mailto:miavero@bymiavero.com\" style=\"text-decoration:underline;font-weight:700;\">miavero@bymiavero.com</a> directly or use the copy button.",
       "form.copiedOk": "Copied to clipboard — just paste it into an email to <strong>miavero@bymiavero.com</strong>.",
       "form.mailSubject": "MIAVERO™ Subtitles Inquiry — ",
 
@@ -887,6 +893,50 @@
     ].join("\n");
   }
 
+  const FORMSUBMIT_ENDPOINT = "https://formsubmit.co/ajax/miavero@bymiavero.com";
+
+  function isValidEmail(val) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val);
+  }
+
+  async function sendDirectForm(payload, submitBtn, defaultLabelKey, feedbackEl, formEl) {
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = t("form.sending");
+    }
+    try {
+      const res = await fetch(FORMSUBMIT_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json().catch(() => ({}));
+      const ok = res.ok && (data.success === true || data.success === "true");
+      if (ok) {
+        if (feedbackEl) {
+          feedbackEl.innerHTML = t("form.sentOk");
+          feedbackEl.classList.remove("hidden");
+        }
+        if (formEl) formEl.reset();
+      } else {
+        throw new Error(data.message || "FormSubmit error");
+      }
+    } catch (_) {
+      if (feedbackEl) {
+        feedbackEl.innerHTML = t("form.sendErr");
+        feedbackEl.classList.remove("hidden");
+      }
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = t(defaultLabelKey);
+      }
+    }
+  }
+
   function init() {
     let savedTheme = "dark";
     try {
@@ -940,18 +990,33 @@
     // Home page form
     if (PAGE === "home") {
       const hFeedback = $("#homeFormFeedback");
-      $("#homeContactForm")?.addEventListener("submit", (ev) => {
+      const hForm = $("#homeContactForm");
+      const hSubmit = $("#homeSubmitBtn");
+      hForm?.addEventListener("submit", async (ev) => {
         ev.preventDefault();
+        if (($("#hHoney")?.value || "").trim()) return;
         const name = ($("#hName")?.value || "").trim();
         const email = ($("#hEmail")?.value || "").trim();
         if (!name || !email) {
           if (hFeedback) { hFeedback.innerHTML = t("form.missing"); hFeedback.classList.remove("hidden"); }
           return;
         }
-        const subject = t("homeForm.mailSubject") + name;
-        const body = buildHomeContactText();
-        if (hFeedback) { hFeedback.innerHTML = t("form.opened"); hFeedback.classList.remove("hidden"); }
-        window.location.href = `mailto:miavero@bymiavero.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        if (!isValidEmail(email)) {
+          if (hFeedback) { hFeedback.innerHTML = t("form.invalidEmail"); hFeedback.classList.remove("hidden"); }
+          return;
+        }
+        const topic = $("#hTopic")?.value || "-";
+        const msg = ($("#hMessage")?.value || "").trim() || "-";
+        await sendDirectForm({
+          _subject: t("homeForm.mailSubject") + name,
+          _template: "table",
+          _captcha: "false",
+          name: name,
+          email: email,
+          topic: topic,
+          message: msg,
+          source: "https://bymiavero.com/"
+        }, hSubmit, "homeForm.submit", hFeedback, hForm);
       });
 
       $("#copyHomeFormBtn")?.addEventListener("click", async () => {
@@ -1080,18 +1145,33 @@
       });
 
       const feedback = $("#formFeedback");
-      $("#inquiryForm")?.addEventListener("submit", (ev) => {
+      const subForm = $("#inquiryForm");
+      const subSubmit = $("#subSubmitBtn");
+      subForm?.addEventListener("submit", async (ev) => {
         ev.preventDefault();
+        if (($("#fHoney")?.value || "").trim()) return;
         const name = ($("#fName")?.value || "").trim();
         const email = ($("#fEmail")?.value || "").trim();
         if (!name || !email) {
           if (feedback) { feedback.innerHTML = t("form.missing"); feedback.classList.remove("hidden"); }
           return;
         }
-        const subject = t("form.mailSubject") + name;
-        const body = buildSubtitlesInquiryText();
-        if (feedback) { feedback.innerHTML = t("form.opened"); feedback.classList.remove("hidden"); }
-        window.location.href = `mailto:miavero@bymiavero.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        if (!isValidEmail(email)) {
+          if (feedback) { feedback.innerHTML = t("form.invalidEmail"); feedback.classList.remove("hidden"); }
+          return;
+        }
+        await sendDirectForm({
+          _subject: t("form.mailSubject") + name,
+          _template: "table",
+          _captcha: "false",
+          name: name,
+          email: email,
+          platform: ($("#fPlatform")?.value || "").trim() || "-",
+          package: $("#fPackage")?.value || "-",
+          language: ($("#fLang")?.value || "").trim() || "-",
+          message: ($("#fMessage")?.value || "").trim() || "-",
+          source: "https://bymiavero.com/titulky.html"
+        }, subSubmit, "form.submit", feedback, subForm);
       });
 
       $("#copyFormBtn")?.addEventListener("click", async () => {
