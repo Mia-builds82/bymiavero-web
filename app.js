@@ -893,7 +893,8 @@
     ].join("\n");
   }
 
-  const FORMSUBMIT_ENDPOINT = "https://formsubmit.co/ajax/miavero@bymiavero.com";
+  const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+  const WEB3FORMS_KEY = "809b472a-dde9-494b-ba5e-20af86d2cdf5";
 
   function isValidEmail(val) {
     return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val);
@@ -904,14 +905,21 @@
       submitBtn.disabled = true;
       submitBtn.textContent = t("form.sending");
     }
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 12000);
     try {
-      const res = await fetch(FORMSUBMIT_ENDPOINT, {
+      const res = await fetch(WEB3FORMS_ENDPOINT, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           "Accept": "application/json"
         },
-        body: JSON.stringify(payload)
+        signal: controller.signal,
+        body: JSON.stringify(Object.assign({
+          access_key: WEB3FORMS_KEY,
+          from_name: "MIAVERO™ Web (bymiavero.com)",
+          botcheck: ""
+        }, payload))
       });
       const data = await res.json().catch(() => ({}));
       const ok = res.ok && (data.success === true || data.success === "true");
@@ -922,7 +930,7 @@
         }
         if (formEl) formEl.reset();
       } else {
-        throw new Error(data.message || "FormSubmit error");
+        throw new Error(data.message || "Web3Forms error");
       }
     } catch (_) {
       if (feedbackEl) {
@@ -930,6 +938,7 @@
         feedbackEl.classList.remove("hidden");
       }
     } finally {
+      clearTimeout(timer);
       if (submitBtn) {
         submitBtn.disabled = false;
         submitBtn.textContent = t(defaultLabelKey);
@@ -1008,9 +1017,8 @@
         const topic = $("#hTopic")?.value || "-";
         const msg = ($("#hMessage")?.value || "").trim() || "-";
         await sendDirectForm({
-          _subject: t("homeForm.mailSubject") + name,
-          _template: "table",
-          _captcha: "false",
+          subject: t("homeForm.mailSubject") + name,
+          replyto: email,
           name: name,
           email: email,
           topic: topic,
@@ -1161,9 +1169,8 @@
           return;
         }
         await sendDirectForm({
-          _subject: t("form.mailSubject") + name,
-          _template: "table",
-          _captcha: "false",
+          subject: t("form.mailSubject") + name,
+          replyto: email,
           name: name,
           email: email,
           platform: ($("#fPlatform")?.value || "").trim() || "-",
